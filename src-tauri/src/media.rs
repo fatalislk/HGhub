@@ -20,7 +20,12 @@ use tauri::http::{Response, StatusCode};
 /// 前端 `src/api.ts` 的 `LOCAL` 必须与此一致，否则封面与视频全部加载失败。
 #[cfg(any(target_os = "windows", target_os = "android"))]
 pub const LOCAL_ORIGIN: &str = "http://hg.localhost";
-#[cfg(not(any(target_os = "windows", target_os = "android")))]
+/// iOS: WKWebView 的媒体元素只认 http/https/blob，自定义 scheme 会被判
+/// `MEDIA_ERR_SRC_NOT_SUPPORTED`，因此媒体改走 127.0.0.1 上的本地 HTTP 服务
+/// （见 `local_http.rs`），端口必须与前端 `src/api.ts` 的 `LOCAL` 一致。
+#[cfg(target_os = "ios")]
+pub const LOCAL_ORIGIN: &str = "http://127.0.0.1:47131";
+#[cfg(not(any(target_os = "windows", target_os = "android", target_os = "ios")))]
 pub const LOCAL_ORIGIN: &str = "hg://localhost";
 
 const IMG_KEY: &[u8] = b"f5d965df75336270";

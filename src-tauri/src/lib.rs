@@ -64,6 +64,9 @@ pub fn run() {
                 let state: tauri::State<Api> = app.state();
                 state.session.bind(dir);
             }
+            // iOS: 媒体（封面/m3u8/分片/key）走本地 HTTP，绕开 WKWebView 不支持自定义 scheme 媒体的问题
+            #[cfg(target_os = "ios")]
+            local_http::start();
             // macOS 主窗口在此创建：先按系统红绿灯尺寸算出居中位置（见 macos_titlebar.rs）
             #[cfg(target_os = "macos")]
             macos_titlebar::create_main_window(app)?;
