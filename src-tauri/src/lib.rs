@@ -2,6 +2,8 @@ mod api;
 mod edge_crypto;
 mod lines;
 mod logging;
+#[cfg(target_os = "ios")]
+mod local_http;
 #[cfg(target_os = "macos")]
 mod macos_titlebar;
 mod media;
